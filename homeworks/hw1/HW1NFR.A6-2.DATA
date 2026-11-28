@@ -1,0 +1,160 @@
+--================================================================
+
+RUNSPEC
+
+TITLE
+NFR HW1_A6_2 /
+
+DIMENS
+--  NX  NY  NZ
+    51  51  11 / 26,010 Grid blocks + 2601 Fracture blocks
+
+-- Phases
+OIL
+
+-- Units
+FIELD
+
+-- Maximum well/connection/group values
+-- WELLDIMS
+-- /
+
+-- Maximum number of saturation (relative permeability) tables
+-- TABDIMS
+-- /
+
+-- Unified output files
+UNIFOUT
+UNIFIN
+
+-- Simulation start date
+START
+20 OCT 2023 /
+
+--================================================================
+
+GRID
+
+Equals
+DX     204     1 51   1 51   1 11  /
+DY     204     1 51   1 51   1 11  /
+DZ     2       1 51   1 51   1 10  /
+DZ     0.001   1 51   1 51   11 11 /
+/
+
+TOPS
+2601*3500 /
+
+Equals
+PERMX  10    1 51   1 51   1 10  /
+PERMX  10000 1 51   1 51   11 11 /
+PERMY  10    1 51   1 51   1 10  /
+PERMY  10000 1 51   1 51   11 11 /
+PERMZ  1     1 51   1 51   1 10  /
+PERMZ  10000 1 51   1 51   11 11 /
+PORO   0.05  1 51   1 51   1 10  /
+PORO   1     1 51   1 51   11 11 /
+/
+
+Equals
+PERMX  10000 20 20  20 20   10 10 /
+PERMY  10000 20 20  20 20   10 10 /
+PERMZ  10000 20 20  20 20   10 10 /
+PORO   1     20 20  20 20   10 10 /
+/
+
+-- Output file with geometry and rock properties (.INIT)
+INIT
+
+--================================================================
+
+PROPS
+
+DENSITY
+53 /
+
+PVCDO
+-- Pref   Bo    Co        Vis
+   1200   1.2   4.5E-05     5 /
+
+ROCK
+-- Pref   Cr
+   1200   6E-06 /
+
+--================================================================
+
+-- REGIONS
+-- SATNUM
+-- /
+
+--================================================================
+
+SOLUTION
+
+-- Initial equilibration conditions
+EQUIL
+--  Datum   Pi@datum    WOC    Pc@WOC    GOC    Pc@GOC    
+    3500    1000 /
+
+RPTRST
+Basic = 2 /
+
+--================================================================
+
+SUMMARY
+
+-- Field average pressure
+FPR
+
+-- Bottomhole pressure of all wells
+WBHP 
+/
+
+-- Field Oil Production Rate
+FOPR
+
+-- Field Oil Production Total
+FOPT
+
+-- Field Oil In Place
+FOIP
+
+--================================================================
+
+SCHEDULE
+
+RPTRST
+Basic = 2 /
+
+-- Location of wellhead and pressure gauge
+--      Well  Well   Location   BHP     Pref.
+--      name  group  I      J   datum   phase
+--      ----  -----  -      -   -----   -----
+
+WELSPECS                       
+        PROD  G1     26     26  1*     oil /
+/            
+
+-- Completion interval
+--      Well   Location   Interval   Status    Well  
+--      name   I      J   K1    K2   O or S    ID
+--      ----   -      -   --    --   ------    ----    
+
+COMPDAT
+        PROD   26    26   1     10   Open 2*  1 /
+/
+
+-- Production control
+--      Well  Status  Control   Oil   Wat   Gas    Liq   Resv  BHP
+--      name          mode      rate  rate  rate   rate  rate  limit
+--      ----  ------  ------    ----  ----  ----   ----  ----  -----
+
+WCONPROD
+        PROD  OPEN    ORAT      1 / 
+/	
+
+-- Number and size (days) of timesteps
+TSTEP
+100*7 /
+
+END

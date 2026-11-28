@@ -1,0 +1,294 @@
+--================================================================
+
+RUNSPEC
+
+TITLE
+NFR HW2_A1_20 /
+
+DIMENS
+--  NX  NY  NZ
+    41  41  11 /
+
+-- Phases
+OIL
+
+-- Units
+FIELD
+
+-- Maximum number of saturation (relative permeability) tables
+-- TABDIMS
+-- /
+
+-- Unified output files
+UNIFOUT
+UNIFIN
+
+-- Simulation start date
+START
+10 NOV 2023 /
+
+--================================================================
+
+GRID
+
+Equals
+DX     500     1 41   1 41   1 11 /
+DY     500     1 41   1 41   1 11 /
+DZ     2       1 41   1 41   1 10 /
+DZ     0.001   1 41   1 41   11 11 /
+/
+
+TOPS
+1681*3500 /
+
+Equals
+PERMX  2       1 41   1 41   1 10 /
+PERMY  2       1 41   1 41   1 10 /
+PERMZ  0.2     1 41   1 41   1 10 /
+PORO   0.0474  1 41   1 41   1 10 /
+/
+
+Equals
+PERMX  10000 1 41   1 41   11 11 /
+PERMY  10000 1 41   1 41   11 11 /
+PERMZ  10000 1 41   1 41   11 11 /
+PORO   1     1 41   1 41   11 11 /
+/
+
+Equals
+PERMX  10000 5 5   5 5   10 10 /
+PERMY  10000 5 5   5 5   10 10 /
+PERMZ  10000 5 5   5 5   10 10 /
+PORO   1     5 5   5 5   10 10 /
+/
+
+Equals
+PERMX  10000 10 10   5 5   10 10 /
+PERMY  10000 10 10   5 5   10 10 /
+PERMZ  10000 10 10   5 5   10 10 /
+PORO   1     10 10   5 5   10 10 /
+/
+
+Equals
+PERMX  10000 15 15   5 5   10 10 /
+PERMY  10000 15 15   5 5   10 10 /
+PERMZ  10000 15 15   5 5   10 10 /
+PORO   1     15 15   5 5   10 10 /
+/
+
+Equals
+PERMX  10000 31 31   5 5   10 10 /
+PERMY  10000 31 31   5 5   10 10 /
+PERMZ  10000 31 31   5 5   10 10 /
+PORO   1     31 31   5 5   10 10 /
+/
+
+Equals
+PERMX  10000 37 37   5 5   10 10 /
+PERMY  10000 37 37   5 5   10 10 /
+PERMZ  10000 37 37   5 5   10 10 /
+PORO   1     37 37   5 5   10 10 /
+/
+
+Equals
+PERMX  10000 5 5   10 10   10 10 /
+PERMY  10000 5 5   10 10   10 10 /
+PERMZ  10000 5 5   10 10   10 10 /
+PORO   1     5 5   10 10   10 10 /
+/
+
+Equals
+PERMX  10000 10 10  10 10   10 10 /
+PERMY  10000 10 10  10 10   10 10 /
+PERMZ  10000 10 10  10 10   10 10 /
+PORO   1     10 10  10 10   10 10 /
+/
+
+Equals
+PERMX  10000 26 26  10 10   10 10 /
+PERMY  10000 26 26  10 10   10 10 /
+PERMZ  10000 26 26  10 10   10 10 /
+PORO   1     26 26  10 10   10 10 /
+/
+
+Equals
+PERMX  10000 31 31  10 10   10 10 /
+PERMY  10000 31 31  10 10   10 10 /
+PERMZ  10000 31 31  10 10   10 10 /
+PORO   1     31 31  10 10   10 10 /
+/
+
+Equals
+PERMX  10000 37 37  10 10   10 10 /
+PERMY  10000 37 37  10 10   10 10 /
+PERMZ  10000 37 37  10 10   10 10 /
+PORO   1     37 37  10 10   10 10 /
+/
+
+Equals
+PERMX  10000 5 5   31 31   10 10 /
+PERMY  10000 5 5   31 31   10 10 /
+PERMZ  10000 5 5   31 31   10 10 /
+PORO   1     5 5   31 31   10 10 /
+/
+
+Equals
+PERMX  10000 10 10   31 31   10 10 /
+PERMY  10000 10 10   31 31   10 10 /
+PERMZ  10000 10 10   31 31   10 10 /
+PORO   1     10 10   31 31   10 10 /
+/
+
+Equals
+PERMX  10000 15 15   31 31   10 10 /
+PERMY  10000 15 15   31 31   10 10 /
+PERMZ  10000 15 15   31 31   10 10 /
+PORO   1     15 15   31 31   10 10 /
+/
+
+Equals
+PERMX  10000 31 31   31 31   10 10 /
+PERMY  10000 31 31   31 31   10 10 /
+PERMZ  10000 31 31   31 31   10 10 /
+PORO   1     31 31   31 31   10 10 /
+/
+
+Equals
+PERMX  10000 37 37   31 31   10 10 /
+PERMY  10000 37 37   31 31   10 10 /
+PERMZ  10000 37 37   31 31   10 10 /
+PORO   1     37 37   31 31   10 10 /
+/
+
+Equals
+PERMX  10000 5 5   37 37   10 10 /
+PERMY  10000 5 5   37 37   10 10 /
+PERMZ  10000 5 5   37 37   10 10 /
+PORO   1     5 5   37 37   10 10 /
+/
+
+Equals
+PERMX  10000 10 10   37 37   10 10 /
+PERMY  10000 10 10   37 37   10 10 /
+PERMZ  10000 10 10   37 37   10 10 /
+PORO   1     10 10   37 37   10 10 /
+/
+
+Equals
+PERMX  10000 26 26   37 37   10 10 /
+PERMY  10000 26 26   37 37   10 10 /
+PERMZ  10000 26 26   37 37   10 10 /
+PORO   1     26 26   37 37   10 10 /
+/
+
+Equals
+PERMX  10000 31 31   37 37   10 10 /
+PERMY  10000 31 31   37 37   10 10 /
+PERMZ  10000 31 31   37 37   10 10 /
+PORO   1     31 31   37 37   10 10 /
+/
+
+Equals
+PERMX  10000 37 37   37 37   10 10 /
+PERMY  10000 37 37   37 37   10 10 /
+PERMZ  10000 37 37   37 37   10 10 /
+PORO   1     37 37   37 37   10 10 /
+/
+
+
+
+-- Output file with geometry and rock properties (.INIT)
+INIT
+
+--================================================================
+
+PROPS
+
+DENSITY
+53 /
+
+PVCDO
+-- Pref   Bo    Co        Vis
+   4200   1.2   4.5E-05     5 /
+
+ROCK
+-- Pref   Cr
+   4200   6E-06 /
+
+--================================================================
+
+-- REGIONS
+-- SATNUM
+-- /
+
+--================================================================
+
+SOLUTION
+
+-- Initial equilibration conditions
+EQUIL
+--  Datum   Pi@datum    WOC    Pc@WOC    GOC    Pc@GOC    
+    3500    4000 /
+
+RPTRST
+Basic = 2 /
+
+--================================================================
+
+SUMMARY
+
+-- Field average pressure
+FPR
+
+-- Bottomhole pressure of all wells
+WBHP 
+/
+
+-- Field Oil Production Rate
+FOPR
+
+-- Field Oil Production Total
+FOPT
+
+-- Field Oil In Place
+FOIP
+
+--================================================================
+
+SCHEDULE
+
+RPTRST
+Basic = 2 /
+
+-- Location of wellhead and pressure gauge
+--      Well  Well   Location   BHP     Pref.
+--      name  group  I      J   datum   phase
+--      ----  -----  -      -   -----   -----
+
+WELSPECS                       
+        PROD  G1     21     21  1*     oil /
+/            
+
+-- Completion interval
+--      Well   Location   Interval   Status    Well  
+--      name   I      J   K1    K2   O or S    ID
+--      ----   -      -   --    --   ------    ----    
+
+COMPDAT
+        PROD   21    21   1     11   Open 2*  1 /
+/
+
+-- Production control
+--      Well  Status  Control   Oil   Wat   Gas    Liq   Resv  BHP
+--      name           mode     rate  rate  rate   rate  rate  limit
+--      ----  ------  ------    ----  ----  ----   ----  ----  -----
+
+WCONPROD
+        PROD  OPEN    BHP       5*                             3000 / 
+/	
+
+-- Number and size (days) of timesteps
+TSTEP
+12*90 /
+
+END

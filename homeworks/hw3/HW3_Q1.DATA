@@ -1,0 +1,143 @@
+RUNSPEC 
+
+TITLE
+HW3_Q1_CASE2
+
+DIMENS
+   36    1    18  /
+
+RADIAL
+
+OIL
+
+FIELD
+
+TABDIMS
+   12*  1 /
+
+WELLDIMS
+   1   18    1    1 /
+
+START
+   1  JAN  1970 /
+
+UNIFOUT
+
+UNIFIN
+
+===============================================================
+
+GRID     
+
+INRAD                                            
+   0.375 /
+
+OUTRAD                                          
+   5640 /
+
+DTHETAV                                          
+   1*360 /
+
+DZ                                               
+   36*2.925  36*2.925  36*1.6  36*0.8  36*0.4   36*0.2  36*0.1  36*0.05   36*0.05 
+   36*0.05   36*0.05   36*0.1  36*0.2  36*0.4   36*0.8  36*1.6  36*2.925  36*2.925
+/
+
+TOPS
+   36*2.925
+/
+
+OLDTRAN
+
+EQUALS
+   PERMR    0.01  1  36  1  1  1  8 /
+   PERMTHT  0.01 /
+   PERMZ    0.01 /
+   PORO     0.05 /
+   PERMR    18098  1  36  1  1  9  9 /
+   PERMTHT  18098 /
+   PERMZ    18098 /
+   PORO     1 /
+   PERMR    0.01  1  36  1  1  10  18 /
+   PERMTHT  0.01 /
+   PERMZ    0.01 /
+   PORO     0.05 /
+/
+
+INIT
+
+RPTGRID                                          
+PERMR PERMTHT PERMZ PORO /
+
+===============================================================
+
+PROPS
+--      REF.PRESSURE     REF. FVF       OIL COMPRESSIBILITY      VISCOSITY 
+PVCDO
+           3000            1                 6*1E-5                 1 /
+/			
+
+--      REF.PRESSURE	 ROCK COMPRESSIBILITY		
+ROCK    
+           3000             6*1E-5     /
+/						
+
+--       OIL DENSITY
+DENSITY
+            49.95   /
+
+RPTPROPS
+PVCDO ROCK DENSITY /
+/
+
+===============================================================
+
+SOLUTION
+
+PRESSURE
+648*3000  /
+
+RPTSOL                                          
+PRES SOIL   
+/
+
+===============================================================
+
+SUMMARY 
+
+RUNSUM
+
+ALL
+
+===============================================================
+
+SCHEDULE 
+
+RPTSCHED
+'PRES' 'SOIL' 'SUMMARY=2' 'CPU=2' 'WELSPECS' 'NEWTON=2' 'RESTART=2' 
+/
+
+
+WELSPECS                           
+       PROD  G1 1  1  1* OIL /
+/
+
+COMPDAT
+       PROD  1  1  1  18 OPEN 0  1* 0.375 /
+/
+
+WCONPROD
+       PROD  OPEN ORAT 90.5 5*/
+/
+
+-- 1000 HOURS RUN
+TSTEP
+ 5*0.00001
+ 5*0.0001
+ 5*0.001
+ 5*0.01
+ 5*0.1
+ 42*1
+/
+
+END

@@ -1,0 +1,141 @@
+RUNSPEC  
+
+TITLE
+HW3_Q4_CASE3 - completed within the fracture layer
+
+DIMENS
+36    1    18  /
+
+RADIAL
+
+OIL
+
+FIELD
+
+TABDIMS
+   12*  1 /
+
+WELLDIMS
+   1   18    1    1 /
+
+START
+   1  JAN  1970  /
+
+UNIFOUT
+
+UNIFIN
+
+================================================================
+
+GRID
+
+INRAD                                            
+   0.375 /
+
+OUTRAD                                          
+   5280 /
+
+DTHETAV                                          
+   1*360 /
+
+DZ                                               
+   36*1.175  36*1.175  36*1  36*0.8  36*0.4   36*0.2  36*0.1  36*0.025   36*0.025 
+   36*0.025   36*0.025   36*0.1  36*0.2  36*0.4   36*0.8  36*1  36*1.175  36*1.175
+/
+
+TOPS
+   36*2.925
+/
+
+OLDTRAN
+
+EQUALS
+   PERMR    1  1  36  1  1  1  8 /
+   PERMTHT  1 /
+   PERMZ    1 /
+   PORO     0.08 /
+   PERMR    5521  1  36  1  1  9  9 /
+   PERMTHT  5521 /
+   PERMZ    5521 /
+   PORO     0.45 /
+   PERMR    1  1  36  1  1  10  18 /
+   PERMTHT  1 /
+   PERMZ    1 /
+   PORO     0.08 /
+/
+
+INIT
+
+RPTGRID                                          
+PERMR PERMTHT PERMZ PORO /
+
+================================================================
+
+PROPS
+
+PVCDO
+            5000            1.2                1E-5                0.235                 0         /
+/			
+		
+ROCK    
+            5000             1E-5     /
+/						
+
+DENSITY
+            49.95   /
+
+
+RPTPROPS
+PVCDO ROCK DENSITY /
+/
+
+================================================================
+
+SOLUTION
+
+PRESSURE
+648*5000  /
+
+RPTSOL                                          
+PRES SOIL   
+/
+
+================================================================
+
+SUMMARY
+
+RUNSUM
+
+ALL
+
+================================================================
+
+SCHEDULE 
+
+RPTSCHED
+'PRES' 'SOIL' 'SUMMARY=2' 'CPU=2' 'WELSPECS' 'NEWTON=2' 'RESTART=2' 
+/
+
+WELSPECS                                         
+    PROD  G1  1  1  1* OIL /
+/
+
+COMPDAT
+    PROD  1  1  9  9  OPEN 0  1*    0.375   /
+/
+
+
+WCONPROD
+    PROD  OPEN ORAT 90.5   5* /
+/
+
+TSTEP
+ 5*0.00001
+ 5*0.0001
+ 5*0.001
+ 5*0.01
+ 5*0.1
+ 42*1
+/
+
+END
